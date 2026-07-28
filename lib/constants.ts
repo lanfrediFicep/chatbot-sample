@@ -12,9 +12,11 @@ export const guestRegex = /^guest-\d+$/;
 
 export const DUMMY_PASSWORD = generateDummyPassword();
 
+// These are sent verbatim to the model when clicked (see suggested-actions.tsx),
+// so each one must stand on its own as a complete question.
 export const suggestions = [
-  "What are the advantages of using Next.js?",
-  "Write code to demonstrate Dijkstra's algorithm",
-  "Help me write an essay about Silicon Valley",
-  "What is the weather in San Francisco?",
+  "Come funziona la procedura di richiesta ricambi?",
+  "Cosa prevede il regolamento aziendale per le trasferte?",
+  "Quali informazioni servono per aprire una segnalazione di assistenza?",
+  "Spiegami la differenza tra una linea di foratura e una di punzonatura",
 ];

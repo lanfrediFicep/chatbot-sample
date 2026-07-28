@@ -5,11 +5,28 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import "./globals.css";
 import { SessionProvider } from "next-auth/react";
+import {
+  APP_DESCRIPTION,
+  APP_NAME,
+  BRAND_COLOR_DARK,
+  BRAND_COLOR_LIGHT,
+} from "@/lib/brand";
+
+// Preview deployments and the production alias serve different hosts, so a
+// hardcoded base would emit OG/Twitter image URLs pointing at the wrong one.
+const PRODUCTION_URL = "ficep-ai.vercel.app";
+const deploymentHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+  process.env.VERCEL_URL ??
+  PRODUCTION_URL;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chat.vercel.ai"),
-  title: "Next.js Chatbot Template",
-  description: "Next.js chatbot template using the AI SDK.",
+  metadataBase: new URL(`https://${deploymentHost}`),
+  title: {
+    default: APP_NAME,
+    template: `%s · ${APP_NAME}`,
+  },
+  description: APP_DESCRIPTION,
 };
 
 export const viewport = {
@@ -28,8 +45,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-const LIGHT_THEME_COLOR = "hsl(0 0% 100%)";
-const DARK_THEME_COLOR = "hsl(240deg 10% 3.92%)";
+const LIGHT_THEME_COLOR = BRAND_COLOR_LIGHT;
+const DARK_THEME_COLOR = BRAND_COLOR_DARK;
 const THEME_COLOR_SCRIPT = `\
 (function() {
   var html = document.documentElement;
@@ -56,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       className={`${geist.variable} ${geistMono.variable}`}
-      lang="en"
+      lang="it"
       suppressHydrationWarning
     >
       <head>
