@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs";
 import { withBotId } from "botid/next/config";
 import type { NextConfig } from "next";
 
@@ -51,4 +52,22 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withBotId(nextConfig);
+export default withSentryConfig(withBotId(nextConfig), {
+  org: process.env.SENTRY_ORG ?? "ficepai",
+  project: process.env.SENTRY_PROJECT ?? "sentry-ficep-ai",
+  // The Sentry org lives in the EU region. Without this the CLI uploads to
+  // sentry.io and the source map upload fails silently.
+  sentryUrl: process.env.SENTRY_URL ?? "https://de.sentry.io",
+  // Only upload source maps when a token is available; otherwise the build
+  // must still succeed (local, CI, and every build before Sentry is set up).
+  silent: !process.env.CI,
+  sourcemaps: {
+    disable: !process.env.SENTRY_AUTH_TOKEN,
+    deleteSourcemapsAfterUpload: true,
+  },
+  // Routes Sentry through our own origin so corporate ad blockers, which an
+  // internal tool will meet, cannot drop the events. This is emitted as a
+  // rewrite rather than a route, and middleware runs before rewrites, so
+  // /monitoring is excluded from the proxy matcher to keep it reachable.
+  tunnelRoute: "/monitoring",
+});
