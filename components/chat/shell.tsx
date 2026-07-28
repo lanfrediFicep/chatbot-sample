@@ -17,6 +17,7 @@ import {
   useArtifact,
   useArtifactSelector,
 } from "@/hooks/use-artifact";
+import { APP_NAME } from "@/lib/brand";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Artifact } from "./artifact";
@@ -180,14 +181,16 @@ export function ChatShell() {
             <AlertDialogTitle>Servizio non disponibile</AlertDialogTitle>
             <AlertDialogDescription>
               Il servizio AI non è al momento raggiungibile. Contatta
-              l&apos;amministratore di FicepAI.
+              l&apos;amministratore di {APP_NAME}.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Chiudi</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
-                window.location.href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`;
+                // Reload in place: navigating to "/" would discard the chat the
+                // user is looking at, which is not what "retry" means.
+                window.location.reload();
               }}
             >
               Riprova

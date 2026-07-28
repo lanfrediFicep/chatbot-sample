@@ -46,6 +46,10 @@ export const config = {
     "/login",
     "/register",
 
-    "/((?!_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt).*)",
+    // Keep public, unauthenticated routes out of the matcher. Metadata routes
+    // (icon, opengraph-image, ...) are generated, not static files, so they are
+    // matched unless excluded here — and being redirected to /api/auth/guest
+    // both breaks them and creates a throwaway user per request.
+    "/((?!_next/static|_next/image|favicon.ico|icon|apple-icon|opengraph-image|twitter-image|monitoring|sitemap.xml|robots.txt).*)",
   ],
 };

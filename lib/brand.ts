@@ -1,13 +1,17 @@
 /**
  * Single source of truth for FicepAI branding.
  *
- * Colors are provisional: they are a neutral industrial blue chosen to look
- * deliberate until Ficep supplies the official brand values. To rebrand, change
- * `BRAND_COLOR_*` here and the matching `--primary` tokens in app/globals.css.
+ * TODO: the colours below are placeholders — a neutral industrial blue picked
+ * so the generated icon and OG image look deliberate rather than accidental.
+ * app/globals.css is intentionally left monochrome until Ficep supplies its
+ * official palette; inventing a second set of values there would only create
+ * two things to undo. Once the real values arrive, set them here and in the
+ * `--primary` / `--ring` tokens of app/globals.css together.
  */
 
 export const APP_NAME = "FicepAI";
 export const APP_VERSION = "2.0.0";
+export const APP_TAGLINE = "Assistente interno Ficep S.p.A.";
 export const APP_DESCRIPTION =
   "Assistente AI interno di Ficep S.p.A. per documentazione tecnica, assistenza e dati commerciali.";
 

@@ -2,7 +2,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { SparklesIcon } from "@/components/chat/icons";
 import { Preview } from "@/components/chat/preview";
-import { APP_NAME } from "@/lib/brand";
+import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
 export default function AuthLayout({
   children,
@@ -32,7 +32,7 @@ export default function AuthLayout({
       <div className="hidden flex-1 flex-col overflow-hidden pl-12 xl:flex">
         <div className="flex items-center gap-1.5 pt-8 text-[13px] text-muted-foreground/50">
           <span className="font-medium text-muted-foreground">{APP_NAME}</span>
-          <span>· Assistente interno Ficep S.p.A.</span>
+          <span>· {APP_TAGLINE}</span>
         </div>
         <div className="flex-1 pt-4">
           <Preview />

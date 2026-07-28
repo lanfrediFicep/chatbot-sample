@@ -1,9 +1,14 @@
 import { ImageResponse } from "next/og";
-import { APP_NAME, BRAND_ACCENT, BRAND_SURFACE_DARK } from "@/lib/brand";
+import {
+  APP_NAME,
+  APP_TAGLINE,
+  BRAND_ACCENT,
+  BRAND_SURFACE_DARK,
+} from "@/lib/brand";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${APP_NAME} — Assistente interno Ficep S.p.A.`;
+export const alt = `${APP_NAME} — ${APP_TAGLINE}`;
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -33,7 +38,7 @@ export default function OpengraphImage() {
         {APP_NAME}
       </div>
       <div style={{ fontSize: 40, opacity: 0.6, marginTop: 16 }}>
-        Assistente interno Ficep S.p.A.
+        {APP_TAGLINE}
       </div>
     </div>,
     size

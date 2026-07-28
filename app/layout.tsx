@@ -12,8 +12,16 @@ import {
   BRAND_COLOR_LIGHT,
 } from "@/lib/brand";
 
+// Preview deployments and the production alias serve different hosts, so a
+// hardcoded base would emit OG/Twitter image URLs pointing at the wrong one.
+const PRODUCTION_URL = "ficep-ai.vercel.app";
+const deploymentHost =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+  process.env.VERCEL_URL ??
+  PRODUCTION_URL;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ficep-ai.vercel.app"),
+  metadataBase: new URL(`https://${deploymentHost}`),
   title: {
     default: APP_NAME,
     template: `%s · ${APP_NAME}`,
